@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c17">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Alice • 9 anos | Convite</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="convites.js"></script>
+  <script defer src="crypto.js"></script>
+  <script defer src="foto-alice.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Alice, 9 anos — início">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ALICE <span class="brand-dot">✦</span> 9 ANOS</span>
+      </a>
+      <span class="edition">CONVITE DIGITAL</span>
+    </header>
+    <div class="layout">
+      <section class="cover cover--photo" aria-label="Aniversário de Alice">
+        <div class="photo-stage" id="photo-stage">
+          <img class="portrait" src="assets/retrato.webp" width="1200" height="1200" alt="Personagem com tranças escuras e uniforme gótico" fetchpriority="high">
+          <img class="portrait-secondary" src="assets/retrato-secundario.webp" width="382" height="683" alt="" aria-hidden="true" decoding="async">
+          <div class="photo-shade" aria-hidden="true"></div>
+          <div id="alice-medallion" class="alice-medallion" hidden><img id="alice-cutout" class="alice-cutout" alt="Alice" hidden decoding="async"></div>
+          <div class="photo-frame" aria-hidden="true"></div>
+          <div class="web web-top" aria-hidden="true"></div>
+          <div class="web web-bottom" aria-hidden="true"></div>
+          <span class="photo-star photo-star-left" aria-hidden="true">✧</span>
+          <span class="photo-star photo-star-right" aria-hidden="true">✦</span>
+          <div class="cameo" aria-hidden="true"><img src="assets/mao.webp" width="500" height="500" alt=""></div>
+        </div>
+        <div class="cover-copy">
+          <div class="ornament" aria-hidden="true"><span class="sprig"></span><span class="ornament-center">✦</span><span class="sprig sprig-right"></span></div>
+          <h1>Alice</h1>
+          <p class="age-label">9 ANOS</p>
+        </div>
+      </section>
+
+      <section class="content">
+        <div id="locked" class="panel">
+          <div class="panel-mark" aria-hidden="true">✦</div>
+          <h2>Você foi convidado<span>!</span></h2>
+          <p class="intro">Abra o link compartilhado pelo responsável para consultar os detalhes e confirmar sua presença. Se precisar, você também pode digitar o código do convite.</p>
+          <form id="unlock-form" novalidate>
+            <label for="invite-code">Código do convite</label>
+            <input id="invite-code" placeholder="XXXX-XXXX-XXXX-XXXX" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+            <button class="primary" id="unlock-btn" type="submit"><span>Revelar convite</span></button>
+          </form>
+          <div id="unlock-status" class="message" role="status" aria-live="polite" hidden></div>
+          <div class="panel-foot">O mesmo link pode ser compartilhado com os convidados.</div>
+        </div>
+
+        <div id="opened" class="panel invitation" hidden>
+          <h2 id="welcome-title">Você é nosso convidado<span>!</span></h2>
+          <p class="intro">Venha celebrar os 9 anos da Alice!</p>
+          <div id="demo-note" class="demo-note" hidden>Prévia de demonstração. As informações reais serão definidas pelo organizador.</div>
+          <div class="details">
+            <div class="detail"><div><span class="detail-label">QUANDO</span><strong id="event-date"></strong><span id="event-time" class="detail-sub"></span></div></div>
+            <div class="detail"><div><span class="detail-label">ONDE</span><strong id="event-place"></strong><span id="event-address" class="detail-sub"></span></div></div>
+            <div id="event-note-row" class="detail" hidden><div><span class="detail-label">OBSERVAÇÃO</span><strong id="event-note"></strong></div></div>
+          </div>
+          <div class="rsvp">
+            <h3>Confirme sua presença</h3>
+            <p id="deadline" class="deadline" hidden></p>
+            <div id="online-rsvp" hidden>
+              <p class="small online-copy">Confirme se você poderá comparecer. A resposta será enviada ao responsável pelo formulário.</p>
+              <button type="button" id="show-form" class="primary"><span>Confirmar presença</span><span aria-hidden="true">＋</span></button>
+              <div id="form-wrap" hidden>
+                <div id="mock-form-region" hidden>
+                  <div class="demo-note">Modo de teste: as respostas não são registradas nesta prévia.</div>
+                  <form id="mock-rsvp">
+                    <label for="mock-name">Nome do convidado ou família</label><input required id="mock-name" type="text" autocomplete="off" maxlength="100" placeholder="Ex.: Família Silva">
+                    <fieldset><legend>Você comparecerá?</legend><label class="choice"><input type="radio" name="mock-attendance" value="yes" checked><span>Sim</span></label><label class="choice"><input type="radio" name="mock-attendance" value="no"><span>Não</span></label></fieldset>
+                    <label for="mock-count" id="mock-count-label">Quantidade de pessoas</label><input required id="mock-count" type="number" min="1" max="30" value="1">
+                    <button class="primary" type="submit">Confirmar resposta</button><div id="mock-status" class="message" role="status" hidden></div>
+                  </form>
+                </div>
+                <iframe id="rsvp-frame" title="Formulário de confirmação de presença" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <a id="form-open-tab" class="text-button" target="_blank" rel="noopener noreferrer">Abrir formulário em outra aba</a>
+              </div>
+            </div>
+            <p id="rsvp-unavailable" class="small" hidden>Confirmação indisponível. Entre em contato com o responsável.</p>
+          </div>
+          <button type="button" id="close-invite" class="text-button">Voltar ao início</button>
+        </div>
+        <noscript><p class="message">Ative o JavaScript para abrir o convite.</p></noscript>
+      </section>
+    </div>
+    <footer><span>ALICE · 9 ANOS</span><span>Prepare-se para a festa. ✦</span></footer>
+  </main>
+</body>
+</html>
